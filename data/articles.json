@@ -1,0 +1,206 @@
+[
+  {
+    "title": "Getting Started with FastAPI",
+    "content": "FastAPI is a modern Python web framework for building APIs quickly. It uses Python type hints to automatically validate request data and generate documentation. You define route functions with decorators like @app.get and @app.post. FastAPI is built on Starlette and Pydantic, making it both fast and developer-friendly. With just a few lines of code you can have a fully working API with automatic Swagger UI at /docs."
+  },
+  {
+    "title": "Async Programming in Python",
+    "content": "Async programming lets Python handle many tasks at the same time without blocking. You use the async and await keywords. An async function is called a coroutine. When you await something, Python can switch to doing other work while it waits. This is very useful for web APIs that make lots of database calls or HTTP requests. The asyncio library is the foundation of async Python."
+  },
+  {
+    "title": "Understanding Python Type Hints",
+    "content": "Type hints let you annotate what types your variables and function arguments should be. For example: def greet(name: str) -> str. Python does not enforce these at runtime by default, but tools like mypy and editors use them for autocomplete and error checking. FastAPI uses Pydantic which actually validates type hints at runtime, making your API safer."
+  },
+  {
+    "title": "Building REST APIs with FastAPI and SQLAlchemy",
+    "content": "SQLAlchemy is the most popular Python ORM for working with databases. Combined with FastAPI you can build a full CRUD API. Define your database models as Python classes, use Alembic for migrations, and inject a database session into each request using FastAPI's dependency injection. SQLAlchemy 2.0 introduced a cleaner async API using AsyncSession."
+  },
+  {
+    "title": "Handling API Rate Limits Gracefully",
+    "content": "Rate limits are restrictions that APIs put on how many requests you can make per minute or per day. To handle them gracefully: catch 429 Too Many Requests errors, implement exponential backoff with jitter (wait longer each retry, add some randomness), use a queue to spread out requests, and cache results so you do not repeat identical calls. Always check the Retry-After header the server sends back."
+  },
+  {
+    "title": "Introduction to Vector Embeddings",
+    "content": "Embeddings are lists of numbers that represent the meaning of text. Similar pieces of text get similar numbers. You can use embeddings to find articles that are about the same topic even if they use different words. OpenAI's text-embedding-3-small model turns text into a list of 1536 numbers. You store these in a vector database and search by distance."
+  },
+  {
+    "title": "pgvector: Postgres for AI Applications",
+    "content": "pgvector is a Postgres extension that adds support for storing and searching vector embeddings. You can store embeddings as a column in a regular table. To find similar rows you use the <=> operator for cosine distance, or <-> for L2 distance. You can create HNSW indexes for fast approximate nearest neighbour search, which is much faster than scanning every row."
+  },
+  {
+    "title": "Dependency Injection in FastAPI",
+    "content": "FastAPI's dependency injection system lets you share code between route handlers cleanly. You define a dependency as a function and use Depends() to inject it. Common uses: getting a database session, verifying authentication tokens, reading query parameters. Dependencies can have their own dependencies, forming a tree. FastAPI resolves and caches them per request."
+  },
+  {
+    "title": "Using Pydantic for Data Validation",
+    "content": "Pydantic is a Python library for data validation using type annotations. You define a model class that inherits from BaseModel and add typed fields. When you create an instance, Pydantic validates all the values. If something is wrong it raises a clear error. FastAPI uses Pydantic models for request and response schemas automatically."
+  },
+  {
+    "title": "Writing Async Database Queries with SQLAlchemy",
+    "content": "SQLAlchemy 2.0's async support lets you write database queries that do not block. Use create_async_engine with an async driver like asyncpg. Wrap queries with async with AsyncSession() as session. Use await session.execute(select(Model)) to run queries. Remember to await session.commit() after writes. Async DB calls allow your server to handle more requests at the same time."
+  },
+  {
+    "title": "Cosine Similarity Explained Simply",
+    "content": "Cosine similarity measures how similar two vectors are, ignoring their size. Two identical texts will have a score of 1.0. Completely different texts will be close to 0. The formula computes the angle between the two vectors in high-dimensional space. It is commonly used in semantic search because it focuses on direction (meaning) rather than magnitude. A score above 0.85 usually means very similar content."
+  },
+  {
+    "title": "Environment Variables and python-dotenv",
+    "content": "Never put secrets like API keys directly in your code. Instead, use environment variables. Create a .env file with KEY=value pairs and load them using python-dotenv's load_dotenv() function. In production, set these variables in your server config. Use os.getenv('KEY') to read them. Always add .env to your .gitignore so it does not get committed to version control."
+  },
+  {
+    "title": "HNSW Indexes for Fast Vector Search",
+    "content": "HNSW stands for Hierarchical Navigable Small World. It is an algorithm for finding nearest neighbours quickly in high-dimensional space. Instead of comparing your query to every single vector, HNSW builds a graph structure that lets you jump to nearby regions quickly. In pgvector you create one with: CREATE INDEX ON articles USING hnsw (embedding vector_cosine_ops). Search becomes much faster as your dataset grows."
+  },
+  {
+    "title": "Understanding OpenAI Embedding Costs",
+    "content": "OpenAI charges for embeddings based on the number of tokens processed. The text-embedding-3-small model costs about $0.02 per million tokens, making it very affordable. A typical article of 300 words is roughly 400 tokens. Embedding 1000 such articles would cost less than 1 cent. For search queries you also pay per embedding, but each query is short so the cost is tiny."
+  },
+  {
+    "title": "Semantic Search vs Keyword Search",
+    "content": "Keyword search looks for exact word matches. Semantic search understands meaning. If you search for 'how to run faster', keyword search misses articles about 'speed training' or 'sprint drills'. Semantic search with embeddings understands these are the same topic. The tradeoff is that semantic search requires embedding every document upfront and needs a vector database. For most modern applications, semantic search gives much better results."
+  },
+  {
+    "title": "FastAPI Background Tasks",
+    "content": "FastAPI's BackgroundTasks lets you run code after sending a response. This is useful for things like sending emails, writing logs, or triggering slow processes without making the user wait. Add a BackgroundTasks parameter to your route function and call add_task with a function and its arguments. The response is sent first, then the task runs. For heavier workloads consider Celery or a job queue."
+  },
+  {
+    "title": "Python List Comprehensions and Generators",
+    "content": "List comprehensions are a concise way to create lists: squares = [x**2 for x in range(10)]. You can add a filter: evens = [x for x in range(10) if x % 2 == 0]. Generators are similar but produce values one at a time instead of building the whole list in memory. Use parentheses instead of brackets: (x**2 for x in range(10)). Generators are more memory efficient for large datasets."
+  },
+  {
+    "title": "Error Handling in FastAPI",
+    "content": "FastAPI lets you raise HTTPException to return error responses. Raise HTTPException(status_code=404, detail='Not found') and FastAPI automatically returns a JSON error response. You can also create custom exception handlers using @app.exception_handler. For validation errors Pydantic raises RequestValidationError which FastAPI converts to a 422 response automatically."
+  },
+  {
+    "title": "Working with JSON in Python",
+    "content": "Python's built-in json module lets you read and write JSON data. Use json.load(file) to read from a file, json.loads(string) to parse a JSON string. Use json.dump(data, file) to write to a file, json.dumps(data) to convert to a string. For more complex data, Pydantic models can serialize and deserialize JSON automatically using model.model_dump() and Model.model_validate()."
+  },
+  {
+    "title": "Building a Progress Bar for CLI Scripts",
+    "content": "When running a long script like embedding 50 articles, it helps to show progress. Use a simple counter: print(f'Processing {i+1} of {total}', end='\\r'). The \\r moves the cursor back to the start of the line, creating an updating counter. The tqdm library offers a nicer progress bar with time estimates. For a beginner script, a simple print statement is enough."
+  },
+  {
+    "title": "Introduction to Docker for Developers",
+    "content": "Docker lets you run applications in isolated containers. A container includes everything the app needs: the OS, libraries, and code. To run a Postgres database with pgvector: docker run -d -p 5432:5432 -e POSTGRES_PASSWORD=devpass pgvector/pgvector:pg16. The -d flag runs it in the background. -p 5432:5432 maps the container's port to your machine. This way you do not need to install Postgres directly."
+  },
+  {
+    "title": "SQLAlchemy ORM vs Core",
+    "content": "SQLAlchemy has two main ways to work with it. The ORM (Object Relational Mapper) lets you define Python classes that map to tables and write Pythonic queries. The Core is lower level and closer to raw SQL. For most applications the ORM is easier. The ORM uses select(), where(), and join() functions that feel like Python. The Core is useful when you need maximum performance or want to write raw SQL."
+  },
+  {
+    "title": "Deploying FastAPI with Uvicorn",
+    "content": "Uvicorn is an ASGI server that runs FastAPI applications. Start your app with: uvicorn main:app --reload. The --reload flag restarts the server automatically when you change code. In production remove --reload and add --workers 4 to use multiple CPU cores. Uvicorn is fast because it is built on uvloop and httptools. For production also consider putting Nginx in front of Uvicorn."
+  },
+  {
+    "title": "Testing FastAPI Endpoints",
+    "content": "FastAPI includes a TestClient built on httpx for testing your endpoints. Import TestClient from fastapi.testclient and pass your app to it. Then call client.get('/endpoint') and check response.status_code and response.json(). For async tests you can use pytest-asyncio. Always test your happy path, error cases, and edge cases. FastAPI's dependency injection makes it easy to mock the database in tests."
+  },
+  {
+    "title": "Understanding HTTP Status Codes",
+    "content": "HTTP status codes tell the client what happened with their request. 200 OK means success. 201 Created means a new resource was made. 400 Bad Request means the client sent invalid data. 401 Unauthorized means the client needs to log in. 403 Forbidden means the client is logged in but not allowed. 404 Not Found means the resource does not exist. 500 Internal Server Error means something broke on the server."
+  },
+  {
+    "title": "Muay Thai: The Art of Eight Limbs",
+    "content": "Muay Thai is a combat sport from Thailand that uses fists, elbows, knees, and kicks. It is called the Art of Eight Limbs because fighters use eight contact points. Muay Thai is one of the most effective striking martial arts and is used widely in MMA. Training involves shadowboxing, pad work, heavy bag work, clinch work, and sparring. The clinch (plum position) is unique to Muay Thai and allows devastating knee strikes."
+  },
+  {
+    "title": "Building a Cardio Base for Martial Arts",
+    "content": "A strong cardio base is the foundation of any combat sport. Start with steady-state running three times per week for 20-30 minutes. Add jump rope sessions to improve footwork and coordination at the same time. As your base improves, introduce interval training: alternate 1 minute hard effort with 1 minute rest. Road work (morning runs) is a traditional martial arts conditioning method. Your cardio determines how well your technique holds up in later rounds."
+  },
+  {
+    "title": "Footwork and Movement Drills for Fighters",
+    "content": "Good footwork keeps you in range to attack and out of range to get hit. Practice the basic four directions: step forward, step back, step left, step right. The key is to always move the lead foot first in the direction you are going. Lateral movement helps you create angles for attacks. Cone drills and ladder drills build footwork speed. Shadowboxing while focusing only on your feet is an effective drill."
+  },
+  {
+    "title": "The Muay Thai Teep (Push Kick)",
+    "content": "The teep is a straight push kick using the ball or heel of the foot. It is used to keep distance, disrupt the opponent's rhythm, and score points. To throw a good teep: raise the knee high, push the hip forward, extend the leg, and push through the target with your foot. The teep to the body drains energy. The teep to the face is a powerful counter. Practice on the heavy bag and pads to build power and timing."
+  },
+  {
+    "title": "High Intensity Interval Training (HIIT) for Combat Sports",
+    "content": "HIIT involves short bursts of maximum effort followed by brief rest periods. For fighters, this mirrors the energy demands of a round. Example workout: 8 rounds of 20 seconds all-out effort on a heavy bag followed by 10 seconds rest. This style of training improves your anaerobic capacity, which determines how hard you can push when you are already tired. HIIT is time-efficient and very effective for combat conditioning."
+  },
+  {
+    "title": "Nutrition for Martial Arts Training",
+    "content": "Eating well fuels your training and speeds recovery. Protein builds and repairs muscle: aim for 1.6-2g per kg of bodyweight from sources like chicken, fish, eggs, and legumes. Complex carbohydrates give you energy: rice, oats, sweet potato. Eat before training for energy and after training for recovery. Stay hydrated — even mild dehydration hurts performance. Avoid processed food and excessive sugar, especially around training time."
+  },
+  {
+    "title": "Recovery and Rest Days in Training",
+    "content": "Rest days are when your body actually gets stronger. Training creates small damage in your muscles and energy systems. Sleep and rest allow them to repair and come back stronger. Aim for 7-9 hours of sleep per night. On rest days, do light activity like walking or stretching. Foam rolling and massage help with muscle soreness. Overtraining leads to fatigue, injury, and declining performance. Listen to your body."
+  },
+  {
+    "title": "The Muay Thai Roundhouse Kick",
+    "content": "The roundhouse kick is the signature strike of Muay Thai. It uses the shin as the striking surface, not the foot. Rotate your hips fully and swing your whole body into the kick. Your supporting foot should pivot on the ball. Aim for the thigh, ribs, or head depending on your setup. Body kicks drain your opponent's energy over rounds. Practice on pads and bags to develop power and accuracy."
+  },
+  {
+    "title": "Strength Training for Fighters",
+    "content": "Strength training makes you more powerful, more durable, and harder to hurt. Focus on compound movements: squats, deadlifts, bench press, and rows. These build full-body strength that transfers to fighting. Train two to three times per week with your combat training. Do not neglect posterior chain work (hamstrings, glutes, lower back) as these power your kicks and ground movements. Keep reps moderate (4-8) and prioritize technique."
+  },
+  {
+    "title": "Mental Toughness in Combat Sports",
+    "content": "Fighting is as much mental as physical. Mental toughness is the ability to keep performing under pressure, fatigue, and adversity. Build it by voluntarily putting yourself in uncomfortable situations in training: extra rounds when tired, sparring with tougher partners, finishing drills when you want to quit. Visualization helps — mentally rehearse your game plan before competition. Breathing techniques calm the nervous system before and during competition."
+  },
+  {
+    "title": "Understanding Weight Classes and Cutting Weight",
+    "content": "Combat sports use weight classes to ensure fair competition. Fighters often walk around heavier than their weight class and cut water weight before weigh-ins. Cutting involves reducing calories, sweating in a sauna, and restricting water intake. It is physically stressful and should be done carefully. After weigh-ins you have time to rehydrate and refuel. Large cuts hurt performance. Compete as close to your natural weight as possible for best results."
+  },
+  {
+    "title": "Sparring: How to Learn From Every Round",
+    "content": "Sparring is practice fighting. It is where you test your techniques against a resisting partner. Go in with a game plan: decide what you want to work on each round. Do not just survive — experiment. Treat mistakes as information, not failures. Communicate with your sparring partner about intensity. Start light and technical. As you gain experience, spar with more intensity. Always wear proper protective gear."
+  },
+  {
+    "title": "The Muay Thai Clinch and Knee Strikes",
+    "content": "The clinch (plum position) involves controlling your opponent's neck with both hands, pulling their head down while you drive your knees upward. It is unique to Muay Thai and a major scoring position in Thailand. Good clinch fighters control the position by staying tight, off-balancing the opponent, and landing sharp knees to the body and head. To escape the clinch, create space by pushing on the hips or spinning out."
+  },
+  {
+    "title": "Building Explosive Power with Plyometrics",
+    "content": "Plyometric exercises train your muscles to produce force quickly. Box jumps, broad jumps, and clap push-ups are examples. The stretch-shortening cycle involved in plyometrics is the same mechanism used in striking and kicking. Do plyometrics when you are fresh, not when fatigued, to train maximal power production. Start with low intensity and build up. Plyometrics complement heavy strength training by training the speed of force production."
+  },
+  {
+    "title": "Developing Your Jab in Muay Thai",
+    "content": "The jab is a straight punch thrown with the lead hand. In Muay Thai it is used more to set up kicks and elbow strikes than in boxing. A good jab: extend the arm fully, rotate the shoulder, keep your chin down, return your hand quickly. Use it to measure distance, disrupt your opponent's rhythm, and create openings. Double jab and jab-cross are fundamental combinations. Shadow box your jab daily for 3 minutes to build muscle memory."
+  },
+  {
+    "title": "Conditioning for Combat Sports: The Thai Way",
+    "content": "Traditional Thai fighters train twice a day six days a week. Morning sessions focus on running and conditioning. Evening sessions cover technique and sparring. This high volume builds extraordinary endurance. Western fighters adapt this by training once daily with higher intensity. Core Thai conditioning methods: 5km morning runs, 3x3 minute rounds of jump rope, bag work, pad work, and finishing with core exercises. Consistency over months and years is what builds elite conditioning."
+  },
+  {
+    "title": "Injury Prevention for Martial Artists",
+    "content": "Injuries slow progress and can end careers. To prevent them: warm up properly before every session with light cardio and dynamic stretching. Cool down with static stretching. Build volume gradually — do not increase training load more than 10% per week. Strengthen the muscles around vulnerable joints: rotator cuff for shoulders, hip flexors for kicks. Ice acute injuries quickly. Address pain early before it becomes a serious injury."
+  },
+  {
+    "title": "Setting Training Goals That Actually Work",
+    "content": "Vague goals like 'get better at Muay Thai' are hard to achieve because you cannot measure progress. Make goals specific and time-bound: 'I will be able to throw 100 consecutive kicks on the bag in 3 months'. Break big goals into weekly mini-goals. Track your training in a journal. Celebrate small wins. Adjust your plan when something is not working. Having a coach or training partner who holds you accountable dramatically improves goal achievement."
+  },
+  {
+    "title": "The Role of Sleep in Athletic Performance",
+    "content": "Sleep is the most powerful recovery tool available. During deep sleep, the body releases growth hormone which repairs muscle tissue. REM sleep consolidates motor learning, which means your techniques get better while you sleep. Studies show athletes who sleep 10 hours per night perform significantly better than those who sleep 6. Prioritize sleep over extra training sessions. A consistent sleep schedule (same bedtime and wake time) improves sleep quality."
+  },
+  {
+    "title": "Shadowboxing: The Underrated Training Method",
+    "content": "Shadowboxing means fighting an imaginary opponent. It looks simple but it is one of the most valuable training tools. It lets you work on combinations, footwork, defense, and transitions without a partner. Focus on one thing per session: head movement, teeps, or specific counters. Move realistically as if there is an opponent there. Shadowboxing in front of a mirror gives you real-time feedback on your form. Even 10 minutes daily compounds to significant improvement."
+  },
+  {
+    "title": "Using Python asyncio.gather for Parallel Tasks",
+    "content": "asyncio.gather lets you run multiple async tasks at the same time and wait for all of them to finish. Instead of awaiting each task one by one (slow), you start them all and wait together. Example: results = await asyncio.gather(task1(), task2(), task3()). This is great for making multiple API calls simultaneously. If one task fails, by default gather raises the exception immediately. Use return_exceptions=True to collect all results including errors."
+  },
+  {
+    "title": "Structuring Large FastAPI Projects",
+    "content": "As a FastAPI project grows, keeping everything in main.py becomes messy. Split it into: routers/ folder for route groups, models.py for database models, schemas.py for Pydantic models, database.py for DB connection, and dependencies.py for shared dependencies. Use APIRouter to define routes in separate files and include them in main.py with app.include_router(). This keeps each file focused on one thing and makes the code much easier to navigate."
+  },
+  {
+    "title": "Caching API Responses for Speed",
+    "content": "Caching stores the result of expensive operations so you can reuse them. For semantic search, cache the embedding of frequent queries so you do not call OpenAI every time. Simple in-memory cache: use a Python dictionary. Set a TTL (time to live) so stale data eventually clears. For production use Redis which is a fast external cache that works across multiple server processes. Cache at the level that makes sense: query embedding, full search results, or database query results."
+  },
+  {
+    "title": "Writing Clean Python with Dataclasses",
+    "content": "Dataclasses are Python classes that automatically generate common methods like __init__ and __repr__. Define them with the @dataclass decorator and typed fields. They are simpler than writing a full class when you just need a container for data. For API schemas, Pydantic BaseModel is better because it does validation. Dataclasses are great for internal data structures where you want type hints without the overhead of full Pydantic validation."
+  },
+  {
+    "title": "Logging Best Practices in Python",
+    "content": "Never use print() for production logging. Use Python's built-in logging module. Set up a logger with logging.getLogger(__name__). Use different levels: DEBUG for development details, INFO for normal events, WARNING for unexpected but handled situations, ERROR for failures. Format logs with timestamps and the module name. In FastAPI you can set the log level with the --log-level flag on uvicorn. Structured logging (JSON format) makes logs easier to search in production."
+  },
+  {
+    "title": "Managing Python Virtual Environments",
+    "content": "A virtual environment is an isolated Python installation for your project. It keeps your project's packages separate from other projects. Create one with: python -m venv venv. Activate on Windows: .\\venv\\Scripts\\activate. Activate on Mac/Linux: source venv/bin/activate. Then install packages with pip and they only exist in that environment. Always add venv/ to .gitignore. Use requirements.txt to share your dependencies: pip freeze > requirements.txt."
+  }
+]
